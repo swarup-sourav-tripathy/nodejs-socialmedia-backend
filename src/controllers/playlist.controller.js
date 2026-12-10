@@ -51,7 +51,7 @@ const getPlaylistById = asyncHandler(async (req, res) => {
         foreignField: "_id",
         as: "videos",
         pipeline: [
-          { $project: { tittle: 1, description: 1, thumbnail: 1, duration: 1, views: 1, owner: 1 } },
+          { $project: { tittle: 1, description: 1, thumbnail: 1, videoFile:1, duration: 1, views: 1, owner: 1 } },
         ],
       },
     },

@@ -34,12 +34,12 @@ const toggleSubscription = asyncHandler(async (req, res) => {
 
 // controller to return subscriber list of a channel
 const getUserChannelSubscribers = asyncHandler(async (req, res) => {
-    const {channelId} = req.params
-    if (!isValidObjectId(channelId)) throw new ApiError(400, "Invalid channelId")
-    if (!(await User.exists({ _id: channelId }))) throw new ApiError(404, "Channel not found")
+    const {subscriberId} = req.params
+    if (!isValidObjectId(subscriberId)) throw new ApiError(400, "Invalid subscriberId")
+    if (!(await User.exists({ _id: subscriberId }))) throw new ApiError(404, "User not found")
 
     const subscribers = await Subscription.aggregate([
-        { $match: { channel: new mongoose.Types.ObjectId(channelId) } },
+        { $match: { channel: new mongoose.Types.ObjectId(subscriberId) } },
         {
             $lookup: {
                 from: "users",
